@@ -43,8 +43,8 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5F0]">
-      {/* Clean Standalone Admin Header (Option 2 only) */}
-      <header className="h-12 bg-white border-b border-[#DED9CE] px-4 sm:px-6 flex items-center justify-between gap-3 text-xs sticky top-0 z-50">
+      {/* Clean Standalone Admin Header (Mobile-Friendly) */}
+      <header className="bg-white border-b border-[#DED9CE] px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5 text-xs sticky top-0 z-50">
         <div className="flex items-center gap-2.5">
           <div className="h-7 w-7 rounded-md bg-[#141413] text-[#F59E0B] flex items-center justify-center">
             <Zap className="h-4 w-4 fill-current" />

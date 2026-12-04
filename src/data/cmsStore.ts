@@ -72,7 +72,7 @@ export const INITIAL_CMS_STATE: CmsState = {
     companyUrl: "https://www.aderojuenergy.com/",
     kwCommissioned: "Since 2018",
     systemsBuilt: "8+ Years",
-    yearsExperience: "7 Core Areas",
+    yearsExperience: "Ibadan · Lagos",
     earthTarget: "24/7",
   },
   builds: [
@@ -189,7 +189,7 @@ export const INITIAL_CMS_STATE: CmsState = {
   ],
 };
 
-const STORAGE_KEY = "aderoju_cms_demo_v3";
+const STORAGE_KEY = "aderoju_cms_demo_v4";
 
 export function loadCmsState(): CmsState {
   try {
