@@ -60,18 +60,18 @@ export const PRESET_IMAGES = [
 
 export const INITIAL_CMS_STATE: CmsState = {
   profile: {
-    fullName: "Engr. Aderoju",
-    title: "Electrical & Solar Systems Engineer",
-    location: "Lagos, Nigeria",
-    bio: "I design and commission hybrid solar plants, LiFePO4 battery banks, and three-phase electrical systems for homes, medical clinics, and commercial buildings.",
-    portraitUrl: "",
-    email: "aderoju@aderojupower.com",
-    phone: "+234 803 412 8890",
-    companyName: "Aderoju Power Systems",
-    companyUrl: "https://kiinnggss.github.io/aderoju-portfolio/",
+    fullName: "Engr. Aderoju Oluwatosin Olawuyi",
+    title: "Founder & CEO · Electrical & Solar Systems Engineer",
+    location: "New Garage, Ibadan · Lagos & Southwest Nigeria",
+    bio: "Professionally trained electrical engineer and Founder of Aderoju Energy Systems LTD. Since 2018, I have designed and commissioned hybrid, off-grid, and on-grid solar plants, lithium and tubular inverter systems, switchboard upgrades, and smart electrical installations across Ibadan, Lagos, Ogbomoso, and Abeokuta.",
+    portraitUrl: "./images/aderoju-portrait.png",
+    email: "aomecontractors@gmail.com",
+    phone: "+234 813 546 3210",
+    companyName: "Aderoju Energy Systems LTD",
+    companyUrl: "https://www.aderojuenergy.com/",
     kwCommissioned: "420+ kW",
     systemsBuilt: "160+",
-    yearsExperience: "9+ Years",
+    yearsExperience: "8+ Years",
     earthTarget: "< 2 Ω",
   },
   builds: [
@@ -164,26 +164,18 @@ export const INITIAL_CMS_STATE: CmsState = {
     {
       id: "ms-1",
       period: "2021 — Present",
-      role: "Founder & Principal Systems Engineer",
-      organization: "Aderoju Power Systems",
+      role: "Founder & CEO",
+      organization: "Aderoju Energy Systems LTD (New Garage, Ibadan)",
       summary:
-        "Leading hybrid solar architecture, clamp-meter load audits, and field commissioning across residential and commercial builds.",
+        "Leading hybrid, off-grid, and on-grid solar power systems, lithium & tubular inverter installations, switchboard upgrades, and smart electrical engineering across Ibadan, Lagos, Ogbomoso, and Abeokuta.",
     },
     {
       id: "ms-2",
       period: "2018 — 2021",
-      role: "Lead Solar & Inverter Commissioning Engineer",
-      organization: "Independent & Commercial Field Practice",
+      role: "Founder & Principal Electrical Engineer",
+      organization: "Aderoju Electrical/Mechanical Contractor",
       summary:
-        "Engineered zero-dropout backup plants for clinics, offices, and private residences.",
-    },
-    {
-      id: "ms-3",
-      period: "2016 — 2018",
-      role: "Electrical Installation & Panel Engineer",
-      organization: "Residential & Commercial Construction",
-      summary:
-        "First-fix/second-fix conduit wiring, distribution board dressing, earthing, and fault tracing.",
+        "Delivered residential and commercial conduit wiring, generator automatic changeover panels, inverter backup, and electrical fault diagnostics.",
     },
   ],
   credentials: [
@@ -194,7 +186,7 @@ export const INITIAL_CMS_STATE: CmsState = {
   ],
 };
 
-const STORAGE_KEY = "aderoju_cms_demo_v1";
+const STORAGE_KEY = "aderoju_cms_demo_v2";
 
 export function loadCmsState(): CmsState {
   try {
