@@ -85,15 +85,6 @@ export default function App() {
             Option 2
             <ArrowUpRight className="h-3 w-3 text-[#B45309]" />
           </a>
-          <a
-            href="https://kiinnggss.github.io/aderoju-scada/"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden md:inline-flex items-center gap-1 rounded-md border border-[#DED9CE] bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-medium text-[#141413] hover:border-[#141413] whitespace-nowrap"
-          >
-            Option 3
-            <ArrowUpRight className="h-3 w-3 text-[#B45309]" />
-          </a>
 
           <button
             type="button"
