@@ -25,6 +25,7 @@ export interface CmsProfile {
   title: string;
   location: string;
   bio: string;
+  portraitUrl: string;
   email: string;
   phone: string;
   companyName: string;
@@ -63,6 +64,7 @@ export const INITIAL_CMS_STATE: CmsState = {
     title: "Electrical & Solar Systems Engineer",
     location: "Lagos, Nigeria",
     bio: "I design and commission hybrid solar plants, LiFePO4 battery banks, and three-phase electrical systems for homes, medical clinics, and commercial buildings.",
+    portraitUrl: "",
     email: "aderoju@aderojupower.com",
     phone: "+234 803 412 8890",
     companyName: "Aderoju Power Systems",

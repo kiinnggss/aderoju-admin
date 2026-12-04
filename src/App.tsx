@@ -1,45 +1,16 @@
-import { useEffect, useState } from "react";
-import {
-  ArrowUpRight,
-  BookOpen,
-  Download,
-  LayoutDashboard,
-  RotateCcw,
-  SplitSquareHorizontal,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Download, RotateCcw, Zap } from "lucide-react";
 import {
   loadCmsState,
   resetCmsState,
   saveCmsState,
   type CmsState,
 } from "./data/cmsStore";
-import { DarkStudioAdmin } from "./admins/DarkStudioAdmin";
 import { LightEditorialAdmin } from "./admins/LightEditorialAdmin";
-import { FieldSplitAdmin } from "./admins/FieldSplitAdmin";
-
-type AdminVariant = "studio" | "editorial" | "console";
-
-function parseVariant(): AdminVariant {
-  const raw = window.location.hash.replace(/^#\/?/, "").split("/")[0];
-  if (raw === "editorial" || raw === "console" || raw === "studio") return raw;
-  return "studio";
-}
 
 export default function App() {
-  const [variant, setVariant] = useState<AdminVariant>(parseVariant);
   const [cmsState, setCmsState] = useState<CmsState>(() => loadCmsState());
   const [toast, setToast] = useState<string | null>(null);
-
-  useEffect(() => {
-    const onHash = () => setVariant(parseVariant());
-    window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
-  }, []);
-
-  const switchVariant = (next: AdminVariant) => {
-    setVariant(next);
-    window.location.hash = `/${next}`;
-  };
 
   const handleUpdate = (next: CmsState) => {
     setCmsState(next);
@@ -71,105 +42,84 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {/* Slim Top Demo Bar to Compare All 3 Backend Styles */}
-      <div className="h-11 bg-[#05070A] border-b border-slate-800 px-3 sm:px-5 flex items-center justify-between gap-2 text-xs text-slate-300 sticky top-0 z-50">
-        <div className="flex items-center gap-2 overflow-x-auto">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-amber-400 hidden sm:inline">
-            Backend CMS Demos
-          </span>
-          <div className="inline-flex rounded-md border border-slate-800 bg-slate-900/90 p-0.5">
-            <button
-              type="button"
-              onClick={() => switchVariant("studio")}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                variant === "studio"
-                  ? "bg-amber-500 text-slate-950 font-semibold"
-                  : "text-slate-400 hover:text-white"
-              }`}
-            >
-              <LayoutDashboard className="h-3 w-3" />
-              1. Dark Studio
-            </button>
-            <button
-              type="button"
-              onClick={() => switchVariant("editorial")}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                variant === "editorial"
-                  ? "bg-amber-500 text-slate-950 font-semibold"
-                  : "text-slate-400 hover:text-white"
-              }`}
-            >
-              <BookOpen className="h-3 w-3" />
-              2. Light Editorial
-            </button>
-            <button
-              type="button"
-              onClick={() => switchVariant("console")}
-              className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-[11px] font-medium cursor-pointer ${
-                variant === "console"
-                  ? "bg-amber-500 text-slate-950 font-semibold"
-                  : "text-slate-400 hover:text-white"
-              }`}
-            >
-              <SplitSquareHorizontal className="h-3 w-3" />
-              3. Field Split-Preview
-            </button>
+    <div className="min-h-screen flex flex-col bg-[#F7F5F0]">
+      {/* Clean Standalone Admin Header (Option 2 only) */}
+      <header className="h-12 bg-white border-b border-[#DED9CE] px-4 sm:px-6 flex items-center justify-between gap-3 text-xs sticky top-0 z-50">
+        <div className="flex items-center gap-2.5">
+          <div className="h-7 w-7 rounded-md bg-[#141413] text-[#F59E0B] flex items-center justify-center">
+            <Zap className="h-4 w-4 fill-current" />
           </div>
+          <span className="font-display font-bold text-[#141413]">
+            Aderoju Admin
+          </span>
+          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 rounded px-2 py-0.5">
+            Live Sync Active
+          </span>
         </div>
 
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <div className="flex items-center gap-2 overflow-x-auto">
           <a
-            href={
-              variant === "editorial"
-                ? "https://kiinnggss.github.io/aderoju-editorial/"
-                : variant === "console"
-                  ? "https://kiinnggss.github.io/aderoju-scada/"
-                  : "https://kiinnggss.github.io/aderoju-personal/"
-            }
+            href="https://kiinnggss.github.io/aderoju-personal/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition"
+            className="inline-flex items-center gap-1 rounded-md border border-[#DED9CE] bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-medium text-[#141413] hover:border-[#141413] whitespace-nowrap"
           >
-            <span>Open Live Portfolio</span>
-            <ArrowUpRight className="h-3 w-3" />
+            Option 1 (Single)
+            <ArrowUpRight className="h-3 w-3 text-[#B45309]" />
           </a>
+          <a
+            href="https://kiinnggss.github.io/aderoju-personal-multi/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 rounded-md border border-[#DED9CE] bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-medium text-[#141413] hover:border-[#141413] whitespace-nowrap"
+          >
+            Option 1 (Multi)
+            <ArrowUpRight className="h-3 w-3 text-[#B45309]" />
+          </a>
+          <a
+            href="https://kiinnggss.github.io/aderoju-editorial/"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden md:inline-flex items-center gap-1 rounded-md border border-[#DED9CE] bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-medium text-[#141413] hover:border-[#141413] whitespace-nowrap"
+          >
+            Option 2
+            <ArrowUpRight className="h-3 w-3 text-[#B45309]" />
+          </a>
+          <a
+            href="https://kiinnggss.github.io/aderoju-scada/"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden md:inline-flex items-center gap-1 rounded-md border border-[#DED9CE] bg-[#FAF8F4] px-2.5 py-1 text-[11px] font-medium text-[#141413] hover:border-[#141413] whitespace-nowrap"
+          >
+            Option 3
+            <ArrowUpRight className="h-3 w-3 text-[#B45309]" />
+          </a>
+
           <button
             type="button"
             onClick={exportJson}
-            className="inline-flex items-center gap-1 rounded border border-slate-800 px-2.5 py-1 text-[11px] text-slate-300 hover:border-slate-600 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[#DED9CE] px-2.5 py-1 text-[11px] text-[#4A4741] hover:border-[#141413] cursor-pointer"
           >
             <Download className="h-3 w-3" />
-            <span className="hidden md:inline">Export JSON</span>
+            <span className="hidden lg:inline">Export</span>
           </button>
           <button
             type="button"
             onClick={handleReset}
             title="Reset demo data"
-            className="inline-flex items-center gap-1 rounded border border-slate-800 px-2 py-1 text-[11px] text-slate-400 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-md border border-[#DED9CE] px-2 py-1 text-[11px] text-[#6B665D] hover:text-[#141413] cursor-pointer"
           >
             <RotateCcw className="h-3 w-3" />
-            <span className="hidden md:inline">Reset</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* Active Admin Backend Variant */}
       <div className="flex-1">
-        {variant === "studio" && (
-          <DarkStudioAdmin state={cmsState} onUpdate={handleUpdate} onNotify={notify} />
-        )}
-        {variant === "editorial" && (
-          <LightEditorialAdmin state={cmsState} onUpdate={handleUpdate} onNotify={notify} />
-        )}
-        {variant === "console" && (
-          <FieldSplitAdmin state={cmsState} onUpdate={handleUpdate} onNotify={notify} />
-        )}
+        <LightEditorialAdmin state={cmsState} onUpdate={handleUpdate} onNotify={notify} />
       </div>
 
-      {/* Toast Notification */}
       {toast && (
-        <div className="fixed bottom-5 right-5 z-50 rounded-lg border border-emerald-500/40 bg-[#090D12] px-4 py-2.5 font-mono text-xs text-emerald-300 shadow-xl">
+        <div className="fixed bottom-5 right-5 z-50 rounded-lg bg-[#141413] px-4 py-2.5 font-mono text-xs text-white shadow-xl">
           ✓ {toast}
         </div>
       )}
